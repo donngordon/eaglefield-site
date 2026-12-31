@@ -37,7 +37,6 @@ if('serviceWorker' in navigator)window.addEventListener('load',function(){naviga
 })();
 </script>
 <title>Eagle Field</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
@@ -481,9 +480,9 @@ function totals(j){const sub=(j.lines||[]).reduce((n,l)=>n+(+l.qty||0)*linePrice
 
 /* ---------- AI ---------- */
 (async function initAI(){
-  try{ if(window.claude&&claude.use){ sample=await claude.use('sample'); if(sample){ const l=await sample.limits().catch(()=>null); imgLimits=l&&l.images||null; } } }catch(e){sample=null}
+  sample=null;
   aiChecked=true; paintAI();
-  try{if(window.claude&&claude.use){downloads=await claude.use('downloads');if(downloads&&ui.view==='inventory')render()}}catch(e){downloads=null}
+  downloads=null;
 })();
 function paintAI(){const p=$('#aiPill');p.classList.toggle('on',!!sample);p.querySelector('span').textContent=!aiChecked?'Checking AI…':sample?(has('ai')?(imgLimits?'AI on':'AI on (calls)'):'AI on Pro plan'):'AI off · rules'}
 function aiErr(e){if(!e)return;const c=e.code;if(['not_granted','sampling_disabled','capability_disabled','not_declared'].includes(c)){sample=null;paintAI()}if(c==='images_unavailable'){imgLimits=null;paintAI()}}
